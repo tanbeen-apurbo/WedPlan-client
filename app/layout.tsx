@@ -1,29 +1,61 @@
-import { Geist, Geist_Mono } from "next/font/google"
+import type { Metadata } from "next"
+import { Fraunces, Manrope } from "next/font/google"
 
 import "./globals.css"
-import { ThemeProvider } from "@/components/theme-provider"
-import { cn } from "@/lib/utils";
+import { SiteFooter } from "@/components/site/footer"
+import { SiteNavbar } from "@/components/site/navbar"
+import { ThemeProvider } from "@/components/providers/theme-provider"
+import { Toaster } from "sonner"
 
-const geist = Geist({subsets:['latin'],variable:'--font-sans'})
-
-const fontMono = Geist_Mono({
+const fraunces = Fraunces({
   subsets: ["latin"],
-  variable: "--font-mono",
+  variable: "--font-fraunces",
+  display: "swap",
 })
+
+const manrope = Manrope({
+  subsets: ["latin"],
+  variable: "--font-manrope",
+  display: "swap",
+})
+
+export const metadata: Metadata = {
+  title: {
+    default: "WedPlan — Find the people who make the day yours",
+    template: "%s · WedPlan",
+  },
+  description:
+    "Browse independent wedding photographers, venues, florists, caterers, stylists and designers. Send booking requests directly to the vendors you love.",
+  keywords: [
+    "wedding planning",
+    "wedding vendors",
+    "wedding services",
+    "WedPlan",
+    "bridal",
+  ],
+}
 
 export default function RootLayout({
   children,
-}: Readonly<{
-  children: React.ReactNode
-}>) {
+}: Readonly<{ children: React.ReactNode }>) {
   return (
     <html
       lang="en"
       suppressHydrationWarning
-      className={cn("antialiased", fontMono.variable, "font-sans", geist.variable)}
+      className={`${fraunces.variable} ${manrope.variable}`}
     >
-      <body>
-        <ThemeProvider>{children}</ThemeProvider>
+      <body className="min-h-screen">
+        <ThemeProvider>
+          <SiteNavbar />
+          {children}
+          <SiteFooter />
+          <Toaster
+            richColors
+            closeButton
+            position="top-center"
+            toastOptions={{ duration: 4200 }}
+          />
+        </ThemeProvider>
       </body>
     </html>
   )
